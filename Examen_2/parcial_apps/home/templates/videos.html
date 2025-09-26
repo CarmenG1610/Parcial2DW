@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Videos{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Lista de Videos</h2>
+    <a href="{% url 'agregar_video' %}" class="btn btn-success mb-3">Agregar Video</a>
+    <div class="row">
+        {% for video in videos %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ video.titulo }}</h5>
+                    <p class="card-text">{{ video.descripcion }}</p>
+                    <a href="{{ video.url }}" target="_blank" class="btn btn-outline-primary">Ver Video</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No hay videos disponibles.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
